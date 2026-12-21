@@ -203,10 +203,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      # Roave BackwardCompatibilityCheck 8.20 and later need PHP 8.4. Earlier
+      # releases depend on azjezz/psl 4, which Composer blocks for security
+      # advisory GHSA-q8cp-xq93-r9jr.
       - name: Set up PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           extensions: bcmath, intl
           coverage: none
 
@@ -214,7 +217,7 @@ jobs:
       - name: Install Roave BackwardCompatibilityCheck
         run: |
           mkdir -p "$RUNNER_TEMP/bc-check"
-          composer require --working-dir="$RUNNER_TEMP/bc-check" --no-interaction --no-progress roave/backward-compatibility-check:8.19.0
+          composer require --working-dir="$RUNNER_TEMP/bc-check" --no-interaction --no-progress roave/backward-compatibility-check:8.27.0
 
       # The tool skips classes, methods and properties marked @internal, so
       # it compares the API the README lists under "Public API".
